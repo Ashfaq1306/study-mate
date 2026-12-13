@@ -9,7 +9,7 @@
 Pick what you'll study, lock distracting apps, and win them back by passing a quick AI quiz.
 
 [![CI](https://github.com/Ashfaq1306/study-mate/actions/workflows/ci.yml/badge.svg)](https://github.com/Ashfaq1306/study-mate/actions/workflows/ci.yml)
-![Version](https://img.shields.io/badge/version-1.1.0-6C5CE7)
+![Version](https://img.shields.io/badge/version-1.2.0-6C5CE7)
 ![Flutter](https://img.shields.io/badge/Flutter-3.47-02569B?logo=flutter&logoColor=white)
 ![Node](https://img.shields.io/badge/Node-24-339933?logo=node.js&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white)
@@ -67,6 +67,7 @@ flowchart LR
 | 🔒 | App blocker: lock chosen apps or the whole phone; strict mode blocks Settings and uninstalls; calls and the camera always work | ✅ Done |
 | 📝 | AI-generated exams on what you studied (and on photos of your pages): multiple choice, true/false and short answers, timed, graded with feedback; pass mark ≥ 50% | ✅ Done |
 | 🤖 | AI study helper chat in English or Bangla (pauses during exams, daily limit); students can report a bad AI answer | ✅ Done |
+| 🐣 | **Mimi, the voice study buddy** (v1.2): a cute animated mascot that greets you with your next exam, explains any topic simply, and turns "my maths exam is on Friday at 10" into a calendar item with reminders (you tap Add). Speaks with the phone's own text-to-speech (English or Bangla), can be muted, and shares the AI helper's daily limit | ✅ Done |
 | 📅 | Calendar: exams, weekly classes, assignments and holidays with phone reminders; the AI imports a school academic calendar from a PDF, photo or text | ✅ Done |
 | 🌗 | Light and dark mode, six accent colours, home-screen widget | ✅ Done |
 | 📊 | Parent dashboard: each child at a glance, screen time, study time, exams, app-lock status, remote locks unlocked by a quiz, parent-written questions, alerts | ✅ Done |

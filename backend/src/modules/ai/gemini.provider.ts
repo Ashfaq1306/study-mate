@@ -9,14 +9,18 @@ import {
   gradingPrompt,
   snapGrades,
   tutorSystem,
+  assistantSystem,
 } from './ai.prompts.js';
 import {
   AiExamSchema,
+  AssistantAnswerSchema,
   AiGradesSchema,
   AiUnavailableError,
   ExtractedCalendarSchema,
   type AiHealth,
   type AiProvider,
+  type AssistantAnswer,
+  type AssistantContext,
   type CalendarSource,
   type ExtractedEvent,
   type ExamSpec,
@@ -85,6 +89,25 @@ export class GeminiProvider implements AiProvider {
       .trim();
     if (!text) throw new AiUnavailableError('The study helper had nothing to say. Please try again.');
     return text;
+  }
+
+  async assistant(messages: TutorMessage[], context: AssistantContext): Promise<AssistantAnswer> {
+    const contents: Content[] = messages.map((m) => ({
+      role: m.role === 'assistant' ? 'model' : 'user',
+      parts: [{ text: m.content }],
+    }));
+    const text = await this.call(contents, {
+      systemInstruction: assistantSystem(context),
+      responseMimeType: 'application/json',
+      responseJsonSchema: z.toJSONSchema(AssistantAnswerSchema),
+      maxOutputTokens: 4000,
+    });
+    try {
+      return AssistantAnswerSchema.parse(JSON.parse(text));
+    } catch (err) {
+      this.log.error({ err, kind: 'assistant' }, 'AI returned output that does not match the schema');
+      throw new AiUnavailableError('Mimi got a bit confused. Please try again.');
+    }
   }
 
   async check(): Promise<AiHealth> {

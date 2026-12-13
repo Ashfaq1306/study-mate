@@ -17,6 +17,7 @@ import { authRoutes } from './modules/auth/auth.routes.js';
 import { AuthService } from './modules/auth/auth.service.js';
 import { OtpService } from './modules/auth/otp.service.js';
 import { ACCESS_TOKEN_TTL_SECONDS, TokenService } from './modules/auth/token.service.js';
+import { AssistantService } from './modules/assistant/assistant.service.js';
 import { calendarRoutes } from './modules/calendar/calendar.routes.js';
 import { CalendarService } from './modules/calendar/calendar.service.js';
 import { configRoutes } from './modules/config/config.routes.js';
@@ -181,6 +182,7 @@ export async function buildApp(options: AppOptions): Promise<FastifyInstance> {
   const parent = new ParentService(prisma, sessions, usage, config, notifications, clock);
   const calendar = new CalendarService(prisma, ai, config, clock);
   const tutor = new TutorService(prisma, ai, config, sessions, exams, clock);
+  const assistant = new AssistantService(prisma, ai, config, sessions, exams, clock);
   const admin = new AdminService(prisma, config, sessions, notifications, activity, tokens, clock);
   // The AI's health (state and model only) is public on /health; the Control Room can also re-check it.
 
@@ -197,7 +199,7 @@ export async function buildApp(options: AppOptions): Promise<FastifyInstance> {
   await app.register(photoFileRoutes(prisma, photos), { prefix: '/v1/photos' });
   await app.register(devicesRoutes(prisma, devices), { prefix: '/v1/devices' });
   await app.register(deviceSyncRoutes(devices), { prefix: '/v1/device' });
-  await app.register(examsRoutes(prisma, exams, tutor), { prefix: '/v1' });
+  await app.register(examsRoutes(prisma, exams, tutor, assistant), { prefix: '/v1' });
   await app.register(parentRoutes(prisma, parent), { prefix: '/v1/parent' });
   await app.register(studentLockRoutes(prisma, parent, exams), { prefix: '/v1/locks' });
   await app.register(notificationsRoutes(prisma, notifications), { prefix: '/v1/notifications' });
