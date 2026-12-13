@@ -10,14 +10,18 @@ import {
   gradingPrompt,
   snapGrades,
   tutorSystem,
+  assistantSystem,
 } from './ai.prompts.js';
 import {
   AiExamSchema,
+  AssistantAnswerSchema,
   AiGradesSchema,
   AiUnavailableError,
   ExtractedCalendarSchema,
   type AiHealth,
   type AiProvider,
+  type AssistantAnswer,
+  type AssistantContext,
   type CalendarSource,
   type ExtractedEvent,
   type ExamSpec,
@@ -125,6 +129,23 @@ export class AnthropicProvider implements AiProvider {
     } catch (err) {
       this.log.error({ err, kind }, 'AI returned output that does not match the schema');
       throw new AiUnavailableError('The AI gave an unexpected answer. Please try again.');
+    }
+  }
+
+  async assistant(messages: TutorMessage[], context: AssistantContext): Promise<AssistantAnswer> {
+    const response = await this.call({
+      model: this.options.model,
+      max_tokens: 4000,
+      system: assistantSystem(context),
+      messages,
+      output_config: { effort: this.options.tutorEffort, format: zodOutputFormat(AssistantAnswerSchema) },
+    });
+    const text = response.content.flatMap((b) => (b.type === 'text' ? [b.text] : [])).join('');
+    try {
+      return AssistantAnswerSchema.parse(JSON.parse(text));
+    } catch (err) {
+      this.log.error({ err, kind: 'assistant' }, 'AI returned output that does not match the schema');
+      throw new AiUnavailableError('Mimi got a bit confused. Please try again.');
     }
   }
 

@@ -82,6 +82,31 @@ export interface TutorContext {
   topics?: string;
 }
 
+/** What Mimi, the study assistant, knows besides the chat: the student and their calendar. */
+export interface AssistantContext extends TutorContext {
+  /** Today in the student's time zone, e.g. "Friday 13 December 2026". */
+  today: string;
+  /** Upcoming calendar items, one readable line each, soonest first. */
+  upcoming: string[];
+}
+
+/** Mimi's answer: what to say, and optionally a calendar item to offer (the student confirms before it is saved). */
+export const AssistantAnswerSchema = z.object({
+  reply: z.string(),
+  addEvent: z
+    .object({
+      kind: z.enum(['EXAM', 'CLASS', 'ASSIGNMENT', 'EVENT']),
+      title: z.string(),
+      subject: z.string(),
+      /** YYYY-MM-DD */
+      date: z.string(),
+      /** HH:MM (24-hour), or "" when no time was given. */
+      time: z.string(),
+    })
+    .nullable(),
+});
+export type AssistantAnswer = z.infer<typeof AssistantAnswerSchema>;
+
 /** An item the AI found in an academic calendar or timetable. */
 export const ExtractedEventSchema = z.object({
   kind: z.enum(['EXAM', 'CLASS', 'ASSIGNMENT', 'HOLIDAY', 'EVENT']),
@@ -128,6 +153,8 @@ export interface AiProvider {
   generateExam(spec: ExamSpec): Promise<GeneratedQuestion[]>;
   gradeShortAnswers(items: ShortAnswerToGrade[]): Promise<ShortAnswerGrade[]>;
   tutor(messages: TutorMessage[], context: TutorContext): Promise<string>;
+  /** Mimi: chats, explains topics and suggests calendar items. The practice provider has none. */
+  assistant?(messages: TutorMessage[], context: AssistantContext): Promise<AssistantAnswer>;
   /** Reads an academic calendar, exam routine or class timetable. */
   extractCalendar(source: CalendarSource): Promise<ExtractedEvent[]>;
   /** A tiny request that shows whether the key and model work. Practice questions have none. */

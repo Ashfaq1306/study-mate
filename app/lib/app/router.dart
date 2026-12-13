@@ -35,6 +35,7 @@ import '../features/calendar/presentation/import_calendar_screen.dart';
 import '../features/settings/appearance_screen.dart';
 import '../features/settings/delete_account_screen.dart';
 import '../features/tutor/tutor_screen.dart';
+import '../features/assistant/assistant_screen.dart';
 import 'routes.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -76,6 +77,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(path: 'app-lock', builder: (_, _) => const AppLockScreen()),
           GoRoute(path: 'tutor', builder: (_, _) => const TutorScreen()),
+          GoRoute(path: 'mimi', builder: (_, _) => const AssistantScreen()),
           GoRoute(
             path: 'calendar',
             builder: (_, _) => const CalendarScreen(),

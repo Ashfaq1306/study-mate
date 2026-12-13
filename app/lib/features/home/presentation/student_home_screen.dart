@@ -19,6 +19,7 @@ import 'home_widgets.dart';
 import '../../updates/update_card.dart';
 import '../../parent/presentation/parent_locks_card.dart';
 import '../../calendar/presentation/next_up_card.dart';
+import '../../assistant/mimi_avatar.dart';
 
 class StudentHomeScreen extends ConsumerWidget {
   const StudentHomeScreen({super.key});
@@ -57,6 +58,8 @@ class StudentHomeScreen extends ConsumerWidget {
             _StartCard(onStart: () => context.push(Routes.studyNew)),
           const ParentLocksCard(),
           const NextUpCard(),
+          const SizedBox(height: 14),
+          const _MimiCard(),
           const SizedBox(height: 18),
           Row(
             children: [
@@ -248,6 +251,39 @@ class _ActiveCard extends StatelessWidget {
             ),
           ),
           Icon(Icons.chevron_right_rounded, color: color, size: 32),
+        ],
+      ),
+    );
+  }
+}
+
+/// Opens Mimi, the voice study assistant.
+class _MimiCard extends StatelessWidget {
+  const _MimiCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return ClayCard(
+      onTap: () => context.push(Routes.mimi),
+      padding: const EdgeInsets.fromLTRB(12, 10, 16, 10),
+      child: Row(
+        children: [
+          const ExcludeSemantics(child: MimiAvatar(size: 72)),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Ask Mimi', style: text.titleMedium),
+                Text(
+                  'Your study buddy: explains any topic and reminds you of exams',
+                  style: text.bodyMedium?.copyWith(color: AppColors.inkSoft),
+                ),
+              ],
+            ),
+          ),
+          Icon(Icons.chevron_right_rounded, color: AppColors.inkFaint),
         ],
       ),
     );

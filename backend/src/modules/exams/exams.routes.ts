@@ -3,6 +3,7 @@ import type { FastifyPluginAsync, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import { currentUser, requireAuth } from '../../plugins/auth-guard.js';
 import { parse } from '../../lib/validate.js';
+import { AssistantBody, type AssistantService } from '../assistant/assistant.service.js';
 import { TutorBody, type TutorService } from '../tutor/tutor.service.js';
 import type { ExamsService } from './exams.service.js';
 
@@ -13,9 +14,9 @@ const SubmitBody = z.object({
 });
 const ListQuery = z.object({ limit: z.coerce.number().int().min(1).max(100).default(20) });
 
-/** /v1: exams that unlock study sessions, and the AI study helper. */
+/** /v1: exams that unlock study sessions, the AI study helper and Mimi, the voice assistant. */
 export const examsRoutes =
-  (prisma: PrismaClient, exams: ExamsService, tutor: TutorService): FastifyPluginAsync =>
+  (prisma: PrismaClient, exams: ExamsService, tutor: TutorService, assistant: AssistantService): FastifyPluginAsync =>
   async (app) => {
     app.addHook('preHandler', requireAuth(prisma, ['STUDENT']));
 
@@ -61,5 +62,11 @@ export const examsRoutes =
     app.post('/tutor', { config: aiLimit }, async (request) => {
       const body = parse(TutorBody, request.body);
       return tutor.reply(currentUser(request), body);
+    });
+
+    // Mimi, the voice study assistant.
+    app.post('/assistant', { config: aiLimit }, async (request) => {
+      const body = parse(AssistantBody, request.body);
+      return assistant.reply(currentUser(request), body);
     });
   };

@@ -18,7 +18,7 @@ abstract final class AppConfig {
   static const appName = 'Study Mate';
 
   /// Keep in step with the version in pubspec.yaml.
-  static const appVersion = '1.1.0';
+  static const appVersion = '1.2.0';
 
   /// Test builds are published as GitHub Releases here (tags like v0.4.0-b4).
   /// Empty turns the self-updater off (QA and screenshot builds: `--dart-define=UPDATE_REPO=`).

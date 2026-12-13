@@ -19,6 +19,9 @@ abstract final class Routes {
   /// The quiz that lifts a parent's lock.
   static String lockExam(String lockId) => '$exam?lock=${Uri.encodeQueryComponent(lockId)}';
   static const tutor = '/home/tutor';
+
+  /// Mimi, the voice study assistant.
+  static const mimi = '/home/mimi';
   static const calendar = '/home/calendar';
   static const calendarEdit = '/home/calendar/edit';
   static const calendarImport = '/home/calendar/import';
